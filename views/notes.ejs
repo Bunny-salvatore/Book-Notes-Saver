@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saved Notes</title>
+</head>
+<body>
+    <form action="/">
+        <button type="submit">Go to home</button>
+    </form>
+  <h1>Saved Notes</h1>
+  <% notes.forEach((note) => { %>
+    <h3><%= note.title %></h3>
+    <p><%= note.author_name %></p>
+    <p><%= note.author_key %></p>
+    <p><strong>Note:</strong> <%= note.note %></p>
+
+    <!-- Edit Button - links to save.ejs via /edit/:id -->
+    <form action="/edit/<%= note.id %>" method="GET" style="display: inline-block;">
+      <button type="submit">Edit</button>
+    </form>
+
+    <!-- Delete Button -->
+    <form action="/delete" method="POST" style="display: inline-block;" onsubmit="return confirm('Are you sure you want to delete this note?');">
+      <input type="hidden" name="id" value="<%= note.id %>">
+      <button type="submit">Delete</button>
+    </form>
+    <hr>
+  <% }) %>
+</body>
+</html>
